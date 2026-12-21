@@ -1,0 +1,96 @@
+{
+  "seed": 42,
+  "all_checks_passed": true,
+  "total_internal_duplicates": 0,
+  "total_cross_split_overlaps": 0,
+  "total_gold_failures": 0,
+  "id_ood_num_count_disjoint": true,
+  "pair_overlaps": {
+    "train_sft__vs__train_rl": 0,
+    "train_sft__vs__val": 0,
+    "train_sft__vs__test_id": 0,
+    "train_sft__vs__test_ood": 0,
+    "train_rl__vs__val": 0,
+    "train_rl__vs__test_id": 0,
+    "train_rl__vs__test_ood": 0,
+    "val__vs__test_id": 0,
+    "val__vs__test_ood": 0,
+    "test_id__vs__test_ood": 0
+  },
+  "splits": {
+    "train_sft": {
+      "n_rows": 1500,
+      "expected_rows": 1500,
+      "size_ok": true,
+      "internal_duplicates": 0,
+      "num_counts": [
+        3,
+        4
+      ],
+      "target_min": 10,
+      "target_max": 100,
+      "gold_verified_ok": 1500,
+      "gold_failures": 0,
+      "gold_error_breakdown": {}
+    },
+    "train_rl": {
+      "n_rows": 2000,
+      "expected_rows": 2000,
+      "size_ok": true,
+      "internal_duplicates": 0,
+      "num_counts": [
+        3,
+        4
+      ],
+      "target_min": 10,
+      "target_max": 100,
+      "gold_verified_ok": 2000,
+      "gold_failures": 0,
+      "gold_error_breakdown": {}
+    },
+    "val": {
+      "n_rows": 200,
+      "expected_rows": 200,
+      "size_ok": true,
+      "internal_duplicates": 0,
+      "num_counts": [
+        3,
+        4
+      ],
+      "target_min": 10,
+      "target_max": 100,
+      "gold_verified_ok": 200,
+      "gold_failures": 0,
+      "gold_error_breakdown": {}
+    },
+    "test_id": {
+      "n_rows": 300,
+      "expected_rows": 300,
+      "size_ok": true,
+      "internal_duplicates": 0,
+      "num_counts": [
+        3,
+        4
+      ],
+      "target_min": 10,
+      "target_max": 100,
+      "gold_verified_ok": 300,
+      "gold_failures": 0,
+      "gold_error_breakdown": {}
+    },
+    "test_ood": {
+      "n_rows": 300,
+      "expected_rows": 300,
+      "size_ok": true,
+      "internal_duplicates": 0,
+      "num_counts": [
+        5
+      ],
+      "target_min": 50,
+      "target_max": 250,
+      "gold_verified_ok": 300,
+      "gold_failures": 0,
+      "gold_error_breakdown": {}
+    }
+  }
+}
