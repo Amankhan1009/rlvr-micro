@@ -45,7 +45,10 @@ def load_jsonl(path: Path, limit: int | None = None) -> list[dict[str, Any]]:
 
 def pick_torch_dtype(torch_mod: Any) -> Any:
     if torch_mod.cuda.is_available():
-        if torch_mod.cuda.is_bf16_supported():
+        major, _minor = torch_mod.cuda.get_device_capability(0)
+        # Native fast bf16 requires Ampere+ (compute capability >= 8.0).
+        # Tesla T4 is 7.5 (Turing), where float16 is much faster.
+        if major >= 8:
             return torch_mod.bfloat16
         return torch_mod.float16
     return torch_mod.float32
