@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Model weights, caches, and heavy checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+outputs/
+checkpoints/
+wandb/
+.cache/
+hf_cache/
+
+# Raw/generated large datasets (regenerate via fixed seed)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.jsonl
+!data/processed/.gitkeep
+
+# Keep lightweight evaluation JSON/CSV and figures tracked
+!results/metrics/*.json
+!results/metrics/*.csv
+!results/figures/*.png
+!results/figures/*.pdf

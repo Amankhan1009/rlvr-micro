@@ -1,0 +1,9 @@
+transformers>=4.48.0,<4.52.0
+datasets>=3.2.0,<3.7.0
+peft>=0.14.0,<0.16.0
+accelerate>=1.2.0,<1.7.0
+bitsandbytes>=0.45.0
+safetensors>=0.4.5
+scipy>=1.14.0
+PyYAML>=6.0.2
+tqdm>=4.67.0

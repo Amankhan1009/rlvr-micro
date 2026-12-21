@@ -1,0 +1,76 @@
+experiment:
+  name: rlvr_micro_countdown
+  seed: 42
+  model_name: Qwen/Qwen2.5-1.5B
+
+dataset:
+  # ID: 3-4 input numbers, moderate targets
+  id_num_counts: [3, 4]
+  id_min_number: 1
+  id_max_number: 25
+  id_min_target: 10
+  id_max_target: 100
+  # OOD: 5 input numbers, larger targets (unseen difficulty)
+  ood_num_counts: [5]
+  ood_min_number: 1
+  ood_max_number: 30
+  ood_min_target: 50
+  ood_max_target: 250
+  # Split sizes (fast enough for T4 while keeping tight error bars)
+  n_train_sft: 1500
+  n_train_rl: 2000
+  n_val: 200
+  n_test_id: 300
+  n_test_ood: 300
+  output_dir: data/processed
+
+reward:
+  format_reward: 0.1
+  correct_reward: 1.0
+  wrong_reward: 0.0
+  # M5 spurious control uses random 0/1 correctness with fixed seed
+  spurious_seed: 1234
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+eval:
+  max_new_tokens: 384
+  greedy_temperature: 0.0
+  sample_temperature: 0.8
+  sample_top_p: 0.95
+  pass_k_values: [1, 2, 4, 8, 16]
+  n_samples_per_problem: 16
+
+sft:
+  learning_rate: 2.0e-4
+  batch_size: 4
+  grad_accum_steps: 4
+  epochs: 2
+  warmup_ratio: 0.05
+  max_seq_len: 512
+
+grpo:
+  learning_rate: 5.0e-5
+  group_size: 6
+  max_new_tokens: 384
+  temperature: 0.8
+  top_p: 0.95
+  clip_epsilon: 0.2
+  kl_beta: 0.02
+  max_steps: 250
+  # Loss variants used in M3 (vanilla) vs M4 (dr_grpo)
+  vanilla_normalize_std: true
+  vanilla_length_norm: true
+  dr_grpo_normalize_std: false
+  dr_grpo_length_norm: false
