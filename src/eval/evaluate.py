@@ -133,7 +133,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=None, help="Optional cap for smoke testing")
     parser.add_argument("--greedy-batch-size", type=int, default=8)
     parser.add_argument("--n-samples", type=int, default=None, help="Override n_samples_per_problem")
-    parser.add_argument("--sample-chunk-size", type=int, default=8, help="Samples per generate() call")
+    parser.add_argument("--sample-chunk-size", type=int, default=8, help="Samples per prompt per generate() call")
+    parser.add_argument("--sample-prompt-batch-size", type=int, default=8, help="Prompts batched together during sampling")
     parser.add_argument("--skip-samples", action="store_true", help="Only run greedy pass@1")
     return parser.parse_args()
 
@@ -207,9 +208,48 @@ def main() -> None:
             )
         )
 
-    # 2) Sampled pass@k
+    # 2) Sampled pass@k (batched across prompts for high T4 throughput)
+    all_samples_graded: list[list[dict[str, Any]]] = [[] for _ in rows]
+    if not args.skip_samples and n_samples > 0:
+        batch_starts = list(range(0, len(rows), args.sample_prompt_batch_size))
+        for start in tqdm(batch_starts, desc="Sampled eval (batched)"):
+            end = min(start + args.sample_prompt_batch_size, len(rows))
+            batch_prompts = prompts[start:end]
+            batch_rows = rows[start:end]
+
+            remaining = n_samples
+            while remaining > 0:
+                chunk = min(remaining, args.sample_chunk_size)
+                outs = generate_batch(
+                    model=model,
+                    tokenizer=tokenizer,
+                    torch_mod=torch,
+                    prompts=batch_prompts,
+                    max_new_tokens=max_new_tokens,
+                    do_sample=True,
+                    temperature=sample_temp,
+                    top_p=sample_top_p,
+                    num_return_sequences=chunk,
+                )
+                # Hugging Face returns `chunk` contiguous sequences per prompt
+                for local_i, row in enumerate(batch_rows):
+                    slice_start = local_i * chunk
+                    slice_end = slice_start + chunk
+                    for s_text, s_toks in outs[slice_start:slice_end]:
+                        all_samples_graded[start + local_i].append(
+                            grade_completion(
+                                text=s_text,
+                                num_tokens=s_toks,
+                                max_new_tokens=max_new_tokens,
+                                allowed_numbers=row["numbers"],
+                                target=row["target"],
+                                reward_cfg=reward_cfg,
+                            )
+                        )
+                remaining -= chunk
+
     records: list[dict[str, Any]] = []
-    for idx, row in enumerate(tqdm(rows, desc="Sampled eval" if not args.skip_samples else "Grading")):
+    for idx, row in enumerate(rows):
         g_text, g_toks = greedy_outputs[idx]
         greedy_graded = grade_completion(
             text=g_text,
@@ -219,36 +259,6 @@ def main() -> None:
             target=row["target"],
             reward_cfg=reward_cfg,
         )
-
-        samples_graded: list[dict[str, Any]] = []
-        if not args.skip_samples and n_samples > 0:
-            remaining = n_samples
-            while remaining > 0:
-                chunk = min(remaining, args.sample_chunk_size)
-                outs = generate_batch(
-                    model=model,
-                    tokenizer=tokenizer,
-                    torch_mod=torch,
-                    prompts=[prompts[idx]],
-                    max_new_tokens=max_new_tokens,
-                    do_sample=True,
-                    temperature=sample_temp,
-                    top_p=sample_top_p,
-                    num_return_sequences=chunk,
-                )
-                for s_text, s_toks in outs:
-                    samples_graded.append(
-                        grade_completion(
-                            text=s_text,
-                            num_tokens=s_toks,
-                            max_new_tokens=max_new_tokens,
-                            allowed_numbers=row["numbers"],
-                            target=row["target"],
-                            reward_cfg=reward_cfg,
-                        )
-                    )
-                remaining -= chunk
-
         records.append(
             {
                 "id": row["id"],
@@ -257,7 +267,7 @@ def main() -> None:
                 "numbers": row["numbers"],
                 "target": row["target"],
                 "greedy": greedy_graded,
-                "samples": samples_graded,
+                "samples": all_samples_graded[idx],
             }
         )
 
