@@ -129,6 +129,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--run-name", type=str, required=True, help="e.g. m0_base")
     parser.add_argument("--split", type=str, required=True, choices=["val", "test_id", "test_ood"])
     parser.add_argument("--adapter-path", type=str, default=None, help="Optional LoRA adapter dir")
+    parser.add_argument("--init-adapter", type=str, default=None, help="Optional SFT adapter merged before --adapter-path (M3-M5)")
     parser.add_argument("--model-name", type=str, default=None, help="Override base model name")
     parser.add_argument("--limit", type=int, default=None, help="Optional cap for smoke testing")
     parser.add_argument("--greedy-batch-size", type=int, default=8)
@@ -180,6 +181,11 @@ def main() -> None:
         torch_dtype=dtype,
         device_map="auto" if device == "cuda" else None,
     )
+    if args.init_adapter:
+        from peft import PeftModel
+
+        print(f"Merging init adapter into base: {args.init_adapter}")
+        model = PeftModel.from_pretrained(model, args.init_adapter).merge_and_unload()
     if args.adapter_path:
         from peft import PeftModel
 
