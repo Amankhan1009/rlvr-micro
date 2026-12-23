@@ -25,3 +25,23 @@ Chronological log of verified engineering decisions, fixes, and measurements.
 
 ## 2026-12-21 — Phase 6 Complete (`da09726`)
 - Downloaded and committed `m0_base_test_id.json`, `m0_base_test_ood.json`, and `notebooks/01_eval_base_m0.ipynb`.
+
+## 2026-12-22 — Phase 7 Complete: `M1` LoRA-SFT (`5b40f35`, `ad1b9d8`)
+- Built plain PyTorch LoRA-SFT trainer (`src/train/sft.py`) with completion-only loss masking (`-100`), cosine LR schedule, `float16` + `GradScaler`.
+- Trained `M1` on Colab T4 (`18,464,768` trainable params = `1.1820%`, `2` epochs, `188` steps, `490.91s`): `val_loss` dropped **`0.721591 → 0.0553 (ep1) → 0.049922 (ep2)`**.
+- Evaluated on `test_id` (`787.86s`): greedy `pass@1 = 40.33%` (`121/300`), sampled `pass@8 = 73.67%`, format OK `100%` greedy / `99.96%` sampled, truncated `0.0%` greedy.
+- Evaluated on `test_ood` (`1236.12s`): greedy `pass@1 = 4.33%` (`13/300`), sampled `pass@8 = 21.00%`, format OK `100%` greedy / `99.96%` sampled — nearly a **10× ID→OOD drop**, matching the *SFT Memorizes* pattern.
+- Committed `m1_sft_train_log.json`, `m1_sft_test_id.json`, `m1_sft_test_ood.json`, and `notebooks/02_train_eval_sft_m1.ipynb`. Saved `m1_sft_adapter.zip` locally and uploaded to Kaggle dataset `aman1009/m1-sft-adapter`.
+
+## 2026-12-23 — GRPO Trainer & Kaggle Migration (`db6282d`, `7eaa88d`, `88b07c2`)
+- Built unified `src/train/grpo.py` supporting `M2–M5` (`vanilla` vs. `dr_grpo` loss, `verifiable` vs. `spurious` reward, memory-saving `merge_and_unload()` + `disable_adapter()` reference model Trick).
+- Added `--init-adapter` flag to `src/eval/evaluate.py` (`7eaa88d`) so `M3–M5` evaluate `Base + M1 + RL`.
+- Free Colab hit temporary GPU cooldown → migrated training runs to **free Kaggle GPU T4×2**.
+- **Bug caught by 5-step smoke test:** `torch.inference_mode()` produced inference tensors that caused `RuntimeError` during `backward()`. Fixed by switching to `torch.no_grad()` and cloning rollout IDs (`88b07c2`).
+- `m3_smoke` (`5/5` steps, `59.49s`, `skipped_zero_var=2/5`) verified finite loss, smooth `kl_div` (`0.0006–0.0076`), healthy `clip_frac` (`0.005–0.012`).
+
+## 2026-12-23 — `M3` (`SFT → Vanilla GRPO`) Complete (`e19faa9`)
+- Trained `M3` on Kaggle (`250` steps, `G=6`, `ppo_epochs=2`, `lr=5e-5`, `kl_beta=0.02`, `3619.52s`, `14.48s/it`): **`skipped_zero_var = 145 / 250`** (`105` active updates).
+- In-training accuracy rose (`25.7% → 38.0%`) while **`kl_div` jumped 7× (`0.0218 → 0.1583`)**.
+- **Honest negative finding on held-out exams:** `test_id` dropped `40.3% → 32.0%` greedy (`pass@8: 73.7% → 28.3%`); `test_ood` dropped `4.3% → 0.7%` greedy (`pass@8: 21.0% → 0.33%`). Sampled `syntax_error` exploded from `2 → 1,426` (ID) and `34 → 1,701` (OOD).
+- Committed `m3_sft_grpo_train_log.json`, `m3_sft_grpo_test_id.json`, and `m3_sft_grpo_test_ood.json`. Backed up `m3_sft_grpo_adapter.zip` locally outside Git.

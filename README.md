@@ -35,7 +35,7 @@ python -m src.data.audit_dataset
 ```
 
 ## Current Status
-- **Phases 1–6 Complete:** Literature review, research design, repo/config, 4,300-row zero-leakage dataset audit (`0` overlaps, `0` gold failures), AST verifier (`12/12` tests passing), and **`M0` (Base `Qwen/Qwen2.5-1.5B`)** evaluated on `test_id` (`n=300`) and `test_ood` (`n=300`).
-- **Next:** Phase 7 — `M1` (LoRA-SFT baseline).
+- **Phases 1–7 Complete:** Literature review, research design, repo/config, 4,300-row zero-leakage dataset audit (`0` overlaps, `0` gold failures), AST verifier (`12/12` tests passing), **`M0` (Base)** evaluated, and **`M1` (LoRA-SFT)** trained & evaluated (`test_id` greedy `40.3%`, `pass@8` `73.7%`; `test_ood` greedy `4.3%`, `pass@8` `21.0%`).
+- **Phase 8 In Progress:** Unified GRPO trainer built (`src/train/grpo.py`), **`M3` (`SFT → Vanilla GRPO`, `lr=5e-5`, `kl_beta=0.02`)** trained & evaluated — revealing real KL drift (`0.0218 → 0.1583`), `syntax_error` explosion (`2 → 1,426` on ID sampled), and `pass@8` collapse (`73.7% → 28.3%`). **`M2`, `M4`, `M5`** remain pending.
 
-See [`docs/MILESTONES.md`](docs/MILESTONES.md) and [`docs/RESULTS.md`](docs/RESULTS.md) for live progress and verified metrics.
+See [`docs/MILESTONES.md`](docs/MILESTONES.md), [`docs/RESULTS.md`](docs/RESULTS.md), and [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md) for verified metrics and findings.

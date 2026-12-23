@@ -28,3 +28,51 @@
 | `empty_answer` | 2 (0.1%) | 1 (0.04%) |
 
 - **Length failure signal:** On `test_id`, wrong sampled outputs averaged **`251.15` tokens** vs. **`127.46` tokens** for correct outputs (`~2×` longer). Truncation at `384` tokens occurred on **`41.5%` (ID)** and **`49.8%` (OOD)** of all sampled attempts.
+
+---
+
+## `M1` — LoRA-SFT (`outputs/m1_sft`)
+
+### 1. Format Solved, Pure Reasoning Errors Remain
+- **Greedy error breakdown (`n = 300`):**
+  - `test_id`: `ok = 121`, `invalid_numbers_used = 104`, `wrong_value = 75` (**0 format errors, 0 truncations**)
+  - `test_ood`: `ok = 13`, `wrong_value = 156`, `invalid_numbers_used = 127`, `syntax_error = 4` (**0 format errors, 0 truncations**)
+- **Sampled error breakdown (`n = 2,400` per split):**
+  - `test_id`: `ok = 670`, `invalid_numbers_used = 948`, `wrong_value = 765`, `disallowed_node = 13`, `syntax_error = 2`, `division_by_zero = 1`, `missing_tags = 1`
+  - `test_ood`: `ok = 95`, `wrong_value = 1,169`, `invalid_numbers_used = 1,086`, `syntax_error = 34`, `disallowed_node = 15`, `missing_tags = 1`
+- **Takeaway:** SFT eliminated tag/echo failures (`99.96%` sampled format OK) and cut truncation to `0.04%`, leaving clean math/number-constraint errors — and a sharp **ID→OOD cliff** (`40.3% → 4.3%` greedy).
+
+---
+
+## `M3` — SFT → Vanilla GRPO (`lr=5e-5`, `kl_beta=0.02`, `250` steps)
+
+### 1. Policy Drift & `syntax_error` Explosion (Train ↑, Test ↓)
+- While in-training accuracy rose (`25.7%` in steps `1–50` → `38.0%` in steps `151–250`), **`kl_div` drifted ~7×** (`0.0218 → 0.0730 → 0.1583`).
+- On held-out exams, `M3` regressed below `M1`:
+  - `test_id`: greedy `40.3% → 32.0%`, `pass@8: 73.7% → 28.3%`, greedy truncated `0.0% → 12.7%`
+  - `test_ood`: greedy `4.3% → 0.7%`, `pass@8: 21.0% → 0.33%`, greedy truncated `0.0% → 29.7%`
+- **Verified raw greedy `syntax_error` outputs (`m3_sft_grpo_test_id_preds.jsonl`):**
+  ```text
+  [test_id_00002] nums=[22, 12, 4] target=100 -> '<answer>(22 + 12) + (4 + 9))</answer>'
+  [test_id_00004] nums=[20, 4, 18] target=52  -> '<answer>(Step 3)</answer>'
+  [test_id_00005] nums=[3, 25, 19] target=82  -> '<answer>(Step 2 + Step 3)</answer>'
+  ```
+- **Pattern:** All three blindly started with `+`, `+` inside `<think>`, got stuck short of the target (`44 - ?`), and hallucinated unbalanced parentheses or English step labels inside `<answer>`.
+
+### 2. Full Error Breakdown Comparison (`M1` vs. `M3`)
+
+| Verifier `error_type` | `M1` ID Sampled | **`M3` ID Sampled** | `M1` OOD Sampled | **`M3` OOD Sampled** |
+|---|---:|---:|---:|---:|
+| `ok` | **670** | 356 | **95** | 1 |
+| `syntax_error` | 2 | **1,426** | 34 | **1,701** |
+| `invalid_numbers_used` | 948 | 7 | 1,086 | 6 |
+| `wrong_value` | 765 | 91 | 1,169 | 7 |
+| `missing_tags` | 1 | 151 | 1 | 281 |
+| `contains_equals` | 0 | 124 | 0 | 173 |
+| `disallowed_node` | 13 | 131 | 15 | 96 |
+| `multiple_tags` | 0 | 75 | 0 | 87 |
+| `empty_answer` | 0 | 30 | 0 | 36 |
+| `malformed_tag_order` | 0 | 9 | 0 | 12 |
+
+- **Subtle verifier note:** `invalid_numbers_used` dropped sharply (`948 → 7`) **not** because `M3` stopped misusing numbers, but because **`syntax_error` fires before the number-usage check** in `verify_countdown`.
+- **Root-cause hypothesis:** Aggressive single-prompt RL updates (`lr=5e-5`, only `4×` smaller than SFT, `kl_beta=0.02`, `ppo_epochs=2`, `105` non-skipped updates) pushed `Qwen2.5-1.5B` off the clean SFT syntax manifold and collapsed sampling diversity (`pass@8`).
