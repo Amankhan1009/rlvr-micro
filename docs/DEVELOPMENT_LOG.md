@@ -45,3 +45,14 @@ Chronological log of verified engineering decisions, fixes, and measurements.
 - In-training accuracy rose (`25.7% → 38.0%`) while **`kl_div` jumped 7× (`0.0218 → 0.1583`)**.
 - **Honest negative finding on held-out exams:** `test_id` dropped `40.3% → 32.0%` greedy (`pass@8: 73.7% → 28.3%`); `test_ood` dropped `4.3% → 0.7%` greedy (`pass@8: 21.0% → 0.33%`). Sampled `syntax_error` exploded from `2 → 1,426` (ID) and `34 → 1,701` (OOD).
 - Committed `m3_sft_grpo_train_log.json`, `m3_sft_grpo_test_id.json`, and `m3_sft_grpo_test_ood.json`. Backed up `m3_sft_grpo_adapter.zip` locally outside Git.
+
+## 2026-12-23 — `M3_stable` (`lr=5e-6`, `kl_beta=0.05`) Breakthrough (`b92bc53`, `99ec98d`)
+- Hypothesis: `M3`'s collapse came from excessive step size (`lr=5e-5`) and loose KL leash (`0.02`). Changed **only** `--lr 5e-6` (`10×` smaller) and `--kl-beta 0.05` (`2.5×` tighter), keeping `250` steps, `G=6`, `ppo_epochs=2`, and `seed=42` identical.
+- Training on Kaggle T4×2 (single GPU, `2629.66s`): **`skipped_zero_var = 102 / 250`** (`148` active updates).
+  - Accuracy climbed cleanly: `27.7%` (steps `1–50`) → `33.5%` (`51–150`) → **`47.0%` (`151–250`)**.
+  - `kl_div` stayed **`42×` lower** than crashed `M3` (`0.0038` vs. `0.1583`).
+  - `clip_frac` stayed `0.0000` (smooth on-manifold updates) — setting up a sharp test of *Spurious Rewards*' clipping-bias mechanism in `M5_stable`!
+- Held-out results:
+  - `test_id` (`657.11s`): greedy **`52.33%` (`157/300`, `+12.0 pts` vs `M1`)**, sampled `pass@1 = 46.75%` (`+18.8 pts`), **`pass@8 = 71.0%`** (vs `M1`'s `73.7%` — classic **ID `pass@1 → pass@8` crossover**!), format OK **`100.0%`**, truncated **`0.0%`**, `syntax_error` dropped **`1,426 → 1`**.
+  - `test_ood` (`1228.4s`): greedy **`7.00%` (`21/300`, `1.62×` vs `M1`)**, sampled `pass@1 = 6.54%` (`1.65×`), **`pass@8 = 22.67%`** (beats `M1` at **every `k`**, `1..8`!).
+- Committed `m3_sft_grpo_stable_*.json` (`b92bc53`) and `notebooks/04_train_eval_grpo_m3_stable.ipynb` (`99ec98d`). Backed up `m3_sft_grpo_stable_adapter.zip` locally outside Git.

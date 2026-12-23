@@ -76,3 +76,30 @@
 
 - **Subtle verifier note:** `invalid_numbers_used` dropped sharply (`948 → 7`) **not** because `M3` stopped misusing numbers, but because **`syntax_error` fires before the number-usage check** in `verify_countdown`.
 - **Root-cause hypothesis:** Aggressive single-prompt RL updates (`lr=5e-5`, only `4×` smaller than SFT, `kl_beta=0.02`, `ppo_epochs=2`, `105` non-skipped updates) pushed `Qwen2.5-1.5B` off the clean SFT syntax manifold and collapsed sampling diversity (`pass@8`).
+
+---
+
+## `M3_stable` — SFT → Vanilla GRPO (`lr=5e-6`, `kl_beta=0.05`, `250` steps)
+
+### 1. Root-Cause Confirmation: Gentle LR + Tighter KL Eliminated Collapse
+- Changing **only** `lr: 5e-5 → 5e-6` and `kl_beta: 0.02 → 0.05` confirmed the root-cause hypothesis decisively:
+  - Sampled `syntax_error` on `test_id` plunged **`1,426 → 1`** (`99.93%` reduction).
+  - Sampled `format_ok_rate` on `test_id` hit **`1.000`** (`2,400/2,400`), `truncated_rate = 0.000` (`0/2,400`).
+  - `test_ood` `syntax_error` plunged **`1,701 → 45`**, `format_ok_rate` rose `0.827 → 0.997`.
+
+### 2. Full Error Breakdown Comparison (`M1` vs. `M3` vs. `M3_stable`, `n = 2,400` sampled per split)
+
+| Verifier `error_type` | `M1` ID | `M3` (`5e-5`) ID | **`M3_stable` (`5e-6`) ID** | `M1` OOD | `M3` (`5e-5`) OOD | **`M3_stable` (`5e-6`) OOD** |
+|---|---:|---:|---:|---:|---:|---:|
+| `ok` | 670 | 356 | **1,122** | 95 | 1 | **157** |
+| `invalid_numbers_used` | 948 | 7 | **817** | 1,086 | 6 | 1,217 |
+| `wrong_value` | 765 | 91 | **455** | 1,169 | 7 | 971 |
+| `syntax_error` | 2 | 1,426 | **1** | 34 | 1,701 | 45 |
+| `disallowed_node` | 13 | 131 | **4** | 15 | 96 | **2** |
+| `missing_tags` | 1 | 151 | **0** | 1 | 281 | 7 |
+| `contains_equals` | 0 | 124 | **0** | 0 | 173 | 1 |
+| `multiple_tags` | 0 | 75 | **0** | 0 | 87 | **0** |
+| `empty_answer` | 0 | 30 | **0** | 0 | 36 | **0** |
+| `division_by_zero` | 1 | 0 | 1 | 0 | 0 | 0 |
+
+- **What `M3_stable` fixed vs. what remains:** On ID, `wrong_value` fell **`765 → 455` (`−40.5%`)** and `invalid_numbers_used` fell **`948 → 817` (`−13.8%`)**. On OOD, `wrong_value` fell **`1,169 → 971` (`−16.9%`)**, while `invalid_numbers_used` ticked up slightly (`1,086 → 1,217`) as the model attempted harder 5-number compositions — making **constraint satisfaction (exact number usage)** the dominant remaining failure mode.
