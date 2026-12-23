@@ -1,0 +1,45 @@
+{
+  "n_problems": 300,
+  "greedy_pass_at_1": 0.07,
+  "greedy_format_ok_rate": 0.996667,
+  "greedy_truncated_rate": 0.003333,
+  "greedy_mean_reward": 0.169667,
+  "greedy_mean_tokens_all": 132.27,
+  "greedy_mean_tokens_correct": 113.57,
+  "greedy_mean_tokens_wrong": 133.68,
+  "greedy_error_breakdown": {
+    "invalid_numbers_used": 162,
+    "missing_tags": 1,
+    "ok": 21,
+    "syntax_error": 1,
+    "wrong_value": 115
+  },
+  "n_samples_per_problem_min": 8,
+  "sampled_pass_at_k": {
+    "pass@1": 0.065417,
+    "pass@2": 0.106071,
+    "pass@4": 0.16019,
+    "pass@8": 0.226667
+  },
+  "sampled_format_ok_rate": 0.997083,
+  "sampled_mean_tokens_all": 129.63,
+  "sampled_mean_tokens_correct": 112.49,
+  "sampled_mean_tokens_wrong": 130.83,
+  "sampled_truncated_rate": 0.002917,
+  "sampled_error_breakdown": {
+    "contains_equals": 1,
+    "disallowed_node": 2,
+    "invalid_numbers_used": 1217,
+    "missing_tags": 7,
+    "ok": 157,
+    "syntax_error": 45,
+    "wrong_value": 971
+  },
+  "run_name": "m3_sft_grpo_stable",
+  "split": "test_ood",
+  "model_name": "Qwen/Qwen2.5-1.5B",
+  "adapter_path": "outputs/m3_sft_grpo_stable",
+  "seed": 42,
+  "max_new_tokens": 384,
+  "elapsed_seconds": 1228.4
+}
