@@ -234,7 +234,7 @@ def main() -> None:
         # 1) Rollout G completions from current policy
         model.eval()
         model.config.use_cache = True
-        with torch.inference_mode():
+        with torch.no_grad():
             gen_ids = model.generate(
                 **prompt_enc,
                 max_new_tokens=max_new_tokens,
@@ -306,7 +306,7 @@ def main() -> None:
             continue
 
         # Build attention mask over prompt + valid completion tokens
-        full_ids = gen_ids
+        full_ids = gen_ids.clone()
         full_len = int(full_ids.shape[1])
         attn_mask = torch.ones((group_size, full_len), dtype=torch.long, device=device)
         for i, clen in enumerate(comp_lengths):
