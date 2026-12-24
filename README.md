@@ -1,5 +1,7 @@
 # rlvr-micro
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612204.svg)](https://doi.org/10.5281/zenodo.25612204)
+
 **Empirical study of Reinforcement Learning with Verifiable Rewards (GRPO) on small open language models (`Qwen2.5-1.5B`) under a fixed, modest LoRA compute budget.**
 
 We test where RLVR reasoning gains *actually* come from by combining three controlled comparisons on a zero-leakage synthetic **Countdown** arithmetic task (ID: 3–4 numbers → OOD: 5 numbers):

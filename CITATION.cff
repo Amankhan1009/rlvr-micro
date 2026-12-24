@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software or empirical study, please cite it as below."
+title: "Where Do Tiny-Model RLVR Gains Really Come From? An Empirical Study of GRPO, Dr. GRPO, SFT Warmup, and Spurious Rewards on Qwen2.5-1.5B"
+version: v1.0.1
+date-released: 2026-12-25
+doi: 10.5281/zenodo.25612204
+url: "https://github.com/Amankhan1009/rlvr-micro"
+authors:
+  - family-names: Alam
+    given-names: Md Aman
