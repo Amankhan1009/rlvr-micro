@@ -34,15 +34,20 @@ python -m pytest -v tests/test_verifier.py
 python -m src.data.audit_dataset
 ```
 
+## Key Figures
+
+![Greedy pass@1 with Wilson 95% CIs](results/figures/fig1_greedy_accuracy_ci.png)
+![Unbiased pass@k curves](results/figures/fig2_pass_at_k_curves.png)
+![GRPO training dynamics](results/figures/fig3_grpo_training_dynamics.png)
+![Sampled error modes](results/figures/fig4_error_modes_sampled.png)
+
 ## Current Status
-- **Phases 1–9 Complete (All 7 Runs Finished & Verified!):**
+- **All Core Phases Complete (Phases 1–10, 12–13):**
   - **`M0` (Base):** `0.0%` greedy / `8.0%` `pass@8` (ID); `0.0%` greedy / `0.7%` `pass@8` (OOD) — echoed `...` placeholder.
   - **`M1` (LoRA-SFT):** `40.3%` greedy / `73.7%` `pass@8` (ID); `4.3%` greedy / `21.0%` `pass@8` (OOD).
   - **`M2_stable` (Base → GRPO, no SFT):** `0.0%` ID & OOD — reward-hacked `+0.1` format (`2,397/2,400` 12-token echoes).
   - **`M3` (`lr=5e-5` instability ablation):** `32.0%` ID / `0.7%` OOD — KL drift (`0.0218 → 0.1583`) caused `1,426` ID `syntax_error`s.
-  - **`M3_stable` (Vanilla GRPO, `lr=5e-6`):** **`52.3%` ID greedy** (`+12.0 pts`), **`7.0%` OOD greedy** (`1.62×`), ID **`pass@1 → pass@8` crossover**.
-  - **`M4_stable` (Dr. GRPO, `lr=5e-6`):** `51.0%` ID / `6.7%` OOD — shorter wrong answers & **`−22.8%` OOD rule violations** (`940` vs `1,217`).
-  - **`M5_stable` (Spurious coin-flip control):** `40.3%` ID greedy (`+0.0 pts` vs `M1`), `2.9%` OOD sampled (`< M1`) — proves real verifier drove RLVR gains.
-- **Next:** Phase 10 — Statistical analysis (95% bootstrap CIs, paired McNemar's test) & publication-quality figures.
-
-See [`docs/MILESTONES.md`](docs/MILESTONES.md), [`docs/RESULTS.md`](docs/RESULTS.md), and [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md) for verified metrics and findings.
+  - **`M3_stable` (Vanilla GRPO, `lr=5e-6`):** **`52.3%` ID greedy** (`p = 0.0041` vs `M1`), **`7.0%` OOD greedy** (`p = 0.216 ns`), ID **`pass@1 → pass@8` crossover**.
+  - **`M4_stable` (Dr. GRPO, `lr=5e-6`):** `51.0%` ID (`p = 0.0110` vs `M1`) / `6.7%` OOD — shorter wrong answers & **`−22.8%` OOD rule violations** (`940` vs `1,217`).
+  - **`M5_stable` (Spurious coin-flip control):** `40.3%` ID greedy (`p = 1.000 ns` vs `M1`), `2.9%` OOD sampled (`< M1`) — proves real verifier drove ID RLVR gains.
+- **Paper & Artifacts:** See [`docs/RESEARCH_PAPER.md`](docs/RESEARCH_PAPER.md), [`docs/paper.tex`](docs/paper.tex), [`docs/SUBMISSION_GUIDE.md`](docs/SUBMISSION_GUIDE.md), [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md), [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md), and [`results/README.md`](results/README.md).

@@ -17,9 +17,11 @@ All research, design, verification, and results documentation for **`rlvr-micro`
 - [RESULTS.md](RESULTS.md) — Master evaluation table (`M0` verified; `M1–M5` pending).
 - [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md) — Qualitative and quantitative failure modes across `M0–M5`.
 
-## Upcoming (Added After `M1–M5` Complete)
-- `LIMITATIONS.md` — Honest methodological & compute limitations.
-- `MODEL_CARD.md` — Final model card for released LoRA adapter(s).
-- `RESEARCH_PAPER.md` — arXiv-ready paper draft and LaTeX manuscript.
+## Final Release & Paper (Phases 12–13)
+- [LIMITATIONS.md](LIMITATIONS.md) — Honest methodological, statistical, and compute limitations.
+- [MODEL_CARD.md](MODEL_CARD.md) — Model card for `m3_sft_grpo_stable` and `m4_sft_dr_grpo_stable` LoRA adapters.
+- [RESEARCH_PAPER.md](RESEARCH_PAPER.md) — Complete paper draft with verified metrics, statistics, and tables.
+- [paper.tex](paper.tex) & [references.bib](references.bib) — arXiv-ready LaTeX manuscript and verified BibTeX citations.
+- [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md) — Honest, step-by-step arXiv & workshop submission roadmap.
 
-Back to repository root: [../README.md](../README.md)
+Related: [../results/README.md](../results/README.md) · [../README.md](../README.md)

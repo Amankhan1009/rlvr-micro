@@ -15,7 +15,7 @@
   - [x] **`M5_stable` (`SFT → Spurious Control`, `lr=5e-6`, `kl_beta=0.05`)** (`4d7e48c`: `40.3%` ID greedy / `2.9%` OOD sampled — zero gain over `M1`)
   - [x] **`M2_stable` (`Base → GRPO`, `lr=5e-6`, `kl_beta=0.05`)** (`4d7e48c`: `0.0%` ID & OOD — format-reward hacking collapse)
 - [x] **Phase 9 — Controlled Ablations & Failure Analysis** *(Data complete across `M0–M5`; error table updated in `docs/ERROR_ANALYSIS.md`)*
-- [ ] **Phase 10 — Statistical Analysis & Figures** *(Next — bootstrap 95% CIs, paired McNemar's test, plots)*
-- [ ] **Phase 11 — Optional Quantization Slice (`FP16 → Q8 → Q4`)**
-- [ ] **Phase 12 — Documentation & Reproducible Release**
-- [ ] **Phase 13 — Research Paper & Submission Guide**
+- [x] **Phase 10 — Statistical Analysis & Figures** (`7155636`, `3ccd8ec`: Wilson 95% CIs, Fisher's exact tests, CSV/JSON summaries, 4 publication-grade PNG/PDF charts)
+- [ ] **Phase 11 — Optional Quantization Slice (`FP16 → Q8 → Q4`)** *(Skipped by choice — documented in `LIMITATIONS.md`)*
+- [x] **Phase 12 — Documentation & Reproducible Release** (`LIMITATIONS.md`, `MODEL_CARD.md`, per-model `results/metrics/`, embedded README figures)
+- [x] **Phase 13 — Research Paper & Submission Guide** (`RESEARCH_PAPER.md`, `paper.tex`, `references.bib`, `SUBMISSION_GUIDE.md`)

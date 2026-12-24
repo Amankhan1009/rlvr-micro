@@ -17,8 +17,15 @@ All verified evaluation summaries, training logs, and dataset audits for **`rlvr
 | **`M4_stable` SFT → Dr. GRPO (`lr=5e-6`)** | [`metrics/m4_sft_dr_grpo_stable/`](metrics/m4_sft_dr_grpo_stable/) | `0.510` (`153/300`) | `0.067` (`20/300`) | [`train_log`](metrics/m4_sft_dr_grpo_stable/m4_sft_dr_grpo_stable_train_log.json) · [`test_id`](metrics/m4_sft_dr_grpo_stable/m4_sft_dr_grpo_stable_test_id.json) · [`test_ood`](metrics/m4_sft_dr_grpo_stable/m4_sft_dr_grpo_stable_test_ood.json) |
 | **`M5_stable` SFT → Spurious (`lr=5e-6`)** | [`metrics/m5_sft_spurious_stable/`](metrics/m5_sft_spurious_stable/) | `0.403` (`121/300`) | `0.050` (`15/300`) | [`train_log`](metrics/m5_sft_spurious_stable/m5_sft_spurious_stable_train_log.json) · [`test_id`](metrics/m5_sft_spurious_stable/m5_sft_spurious_stable_test_id.json) · [`test_ood`](metrics/m5_sft_spurious_stable/m5_sft_spurious_stable_test_ood.json) |
 
-## Figures
-- [`figures/`](figures/) — Publication-quality plots generated in **Phase 10** (*upcoming*).
+## Figures (Generated in Phase 10)
+- [`figures/fig1_greedy_accuracy_ci.png`](figures/fig1_greedy_accuracy_ci.png) ([PDF](figures/fig1_greedy_accuracy_ci.pdf)) — Greedy `pass@1` with exact Wilson 95% CIs (`n = 300`).
+- [`figures/fig2_pass_at_k_curves.png`](figures/fig2_pass_at_k_curves.png) ([PDF](figures/fig2_pass_at_k_curves.pdf)) — Unbiased `pass@k` curves (`k ∈ {1, 2, 4, 8}`) highlighting the ID crossover.
+- [`figures/fig3_grpo_training_dynamics.png`](figures/fig3_grpo_training_dynamics.png) ([PDF](figures/fig3_grpo_training_dynamics.pdf)) — Smoothed accuracy, KL drift, and completion length across all 5 RL runs.
+- [`figures/fig4_error_modes_sampled.png`](figures/fig4_error_modes_sampled.png) ([PDF](figures/fig4_error_modes_sampled.pdf)) — Stacked verifier error-mode shares (`n = 2,400` per split).
+
+## Aggregate Tables
+- [`metrics/summary_table.csv`](metrics/summary_table.csv) — Flat CSV of all 7 models × 2 splits.
+- [`metrics/statistical_summary.json`](metrics/statistical_summary.json) — Wilson 95% CIs and two-sided Fisher's exact tests.
 
 ## Related Documentation
 - [`../docs/RESULTS.md`](../docs/RESULTS.md) — Full ID/OOD comparison tables and training-curve summaries.

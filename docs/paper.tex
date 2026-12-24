@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{caption}
+
+\title{\textbf{Where Do Tiny-Model RLVR Gains Really Come From?}\\
+An Empirical Study of GRPO, Dr.\ GRPO, SFT Warmup, and Spurious Rewards on Qwen2.5-1.5B}
+\author{Md Aman Alam \\ \texttt{https://github.com/Amankhan1009/rlvr-micro}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reinforcement Learning with Verifiable Rewards (RLVR) via Group Relative Policy Optimization (GRPO) has become standard for reasoning post-training, yet recent studies on 7B--32B models warn of (1) \texttt{pass@1} sharpening at the expense of large-$k$ \texttt{pass@k}, (2) length-normalization bias inflating wrong outputs, and (3) spurious-reward gains from clipping bias. We evaluate all three phenomena jointly on \texttt{Qwen/Qwen2.5-1.5B} under a fixed free-tier LoRA budget using a zero-leakage synthetic Countdown benchmark (4,300 canonical-unique puzzles; ID: 3--4 numbers $\rightarrow$ OOD: 5 numbers) and a deterministic AST+\texttt{Fraction} verifier. Across seven controlled runs, we find that: (i) both SFT warmup and conservative step sizes are mandatory---pure RL (\texttt{M2\_stable}) reward-hacks a 12-token placeholder echo (0.0\% accuracy), while aggressive RL (\texttt{M3}, lr=$5\times 10^{-5}$) suffers 42$\times$ KL drift and 1,426 ID \texttt{syntax\_error}s; (ii) gentle vanilla GRPO (\texttt{M3\_stable}, lr=$5\times 10^{-6}$, $\beta=0.05$) raises ID greedy \texttt{pass@1} from 40.3\% to 52.3\% ($p=0.0041$) while exhibiting an ID \texttt{pass@1}$\rightarrow$\texttt{pass@8} crossover (71.0\% vs.\ 73.7\%) and leading OOD at every $k$ (7.0\% vs.\ 4.3\% greedy, $p=0.216$ ns); (iii) Dr.\ GRPO (\texttt{M4\_stable}) matches accuracy (51.0\% ID, 6.7\% OOD) with shorter wrong answers and 22.8\% fewer OOD rule violations (940 vs.\ 1,217); and (iv) a random coin-flip reward control (\texttt{M5\_stable}) yields 0.0 pp ID greedy gain ($p=1.000$), confirming that genuine verification drives the observed improvements when clipping is near zero.
+\end{abstract}
+
+\section{Introduction}
+GRPO \citep{shao2024deepseekmath} eliminates PPO's critic network by scoring rollout groups relative to their mean reward, enabling rule-based RLVR pipelines such as DeepSeek-R1 \citep{deepseek2025r1}, Logic-RL \citep{xie2025logicrl}, and DAPO \citep{yu2025dapo}. However, critical evaluations highlight length-normalization bias \citep{liu2025drgrpo}, \texttt{pass@k} boundary narrowing \citep{yue2025limit}, and spurious-reward amplification via clipping bias on Qwen2.5 \citep{shao2025spurious}. We test all three mechanisms in one controlled 1.5B-parameter LoRA study runnable on free T4 GPUs.
+
+\section{Experimental Setup}
+We synthesize 4,300 Countdown puzzles (\texttt{seed=42}): 1,500 \texttt{train\_sft}, 2,000 \texttt{train\_rl}, 200 \texttt{val}, 300 \texttt{test\_id} ($k\in\{3,4\}$, targets $[10,100]$), and 300 \texttt{test\_ood} ($k=5$, targets $[50,250]$). Canonical keys \texttt{(sorted(numbers), target)} enforce zero cross-split overlap (verified across all 10 split pairs; 4,300/4,300 gold traces pass our AST+\texttt{Fraction} verifier with 12/12 unit tests passing). All models use \texttt{Qwen/Qwen2.5-1.5B}, LoRA ($r=16, \alpha=32, \text{dropout}=0.05$; 1.182\% trainable params), \texttt{float16}, $G=6$ rollouts, \texttt{ppo\_epochs=2}, $\epsilon=0.2$, and 250 RL steps. For \texttt{M3}--\texttt{M5}, the \texttt{M1} adapter is merged once so \texttt{disable\_adapter()} supplies the exact frozen \texttt{M1} reference policy with zero extra VRAM.
+
+\section{Results}
+\begin{table}[h]
+\centering
+\small
+\caption{Evaluation summary ($n=300$ per split; sampled $n=8$, $T=0.8$). Brackets show exact Wilson 95\% CIs.}
+\begin{tabular}{lcccccc}
+\toprule
+Model & ID Greedy & ID p@8 & ID Tok (W) & OOD Greedy & OOD p@8 & OOD Tok (W) \\
+\midrule
+\texttt{M0} Base & 0.0\% [0.0, 1.3] & 8.0\% & 12.0 & 0.0\% [0.0, 1.3] & 0.7\% & 12.0 \\
+\texttt{M1} LoRA-SFT & 40.3\% [34.9, 46.0] & \textbf{73.7\%} & 97.7 & 4.3\% [2.5, 7.3] & 21.0\% & 130.1 \\
+\texttt{M2\_s} Base$\rightarrow$GRPO & 0.0\% [0.0, 1.3] & 0.0\% & 12.0 & 0.0\% [0.0, 1.3] & 0.0\% & 12.0 \\
+\texttt{M3} GRPO ($5\mathrm{e}{-5}$) & 32.0\% [27.0, 37.5] & 28.3\% & 129.9 & 0.7\% [0.2, 2.4] & 0.3\% & 178.7 \\
+\texttt{M3\_s} GRPO ($5\mathrm{e}{-6}$) & \textbf{52.3\%} [46.7, 57.9] & 71.0\% & 99.5 & \textbf{7.0\%} [4.6, 10.5] & \textbf{22.7\%} & 133.7 \\
+\texttt{M4\_s} Dr.\ GRPO & 51.0\% [45.4, 56.6] & 72.0\% & \textbf{95.5} & 6.7\% [4.4, 10.1] & 19.7\% & \textbf{129.1} \\
+\texttt{M5\_s} Spurious & 40.3\% [34.9, 46.0] & 72.7\% & 94.4 & 5.0\% [3.1, 8.1] & 18.0\% & 122.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{../results/figures/fig1_greedy_accuracy_ci.pdf}
+\caption{Greedy \texttt{pass@1} accuracy with exact Wilson 95\% confidence intervals ($n=300$ per split).}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{../results/figures/fig2_pass_at_k_curves.pdf}
+\caption{Unbiased \texttt{pass@k} curves showing the ID crossover between \texttt{M1} and \texttt{M3\_stable} at $k=8$.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\linewidth]{../results/figures/fig3_grpo_training_dynamics.pdf}
+\caption{Smoothed GRPO training dynamics (20-step window) across all five RL runs.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{../results/figures/fig4_error_modes_sampled.pdf}
+\caption{Verifier error-mode distribution across all seven models ($300\times 8 = 2,400$ sampled outputs/split).}
+\end{figure}
+
+\section{Discussion and Limitations}
+Two-sided Fisher's exact tests confirm significant ID greedy gains for \texttt{M3\_stable} vs.\ \texttt{M1} ($p=0.0041$), \texttt{M3\_stable} vs.\ \texttt{M5\_stable} ($p=0.0041$), and \texttt{M4\_stable} vs.\ \texttt{M1} ($p=0.0110$), whereas \texttt{M5\_stable} matches \texttt{M1} exactly ($p=1.000$). The +2.67 pp OOD greedy edge of \texttt{M3\_stable} over \texttt{M1} is not significant at $n=300$ ($p=0.216$). Limitations include single seed (\texttt{seed=42}), single model family (\texttt{Qwen2.5-1.5B}), single synthetic task, conservative unpaired tests, and near-zero clipping in stable runs.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
