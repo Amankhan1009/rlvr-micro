@@ -214,6 +214,8 @@ def main() -> None:
         task_type="CAUSAL_LM",
     )
     model = get_peft_model(base_model, lora_config)
+    model.enable_input_require_grads()
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.print_trainable_parameters()
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
