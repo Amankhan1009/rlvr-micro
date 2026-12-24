@@ -1,0 +1,43 @@
+{
+  "n_problems": 300,
+  "greedy_pass_at_1": 0.066667,
+  "greedy_format_ok_rate": 1.0,
+  "greedy_truncated_rate": 0.0,
+  "greedy_mean_reward": 0.166667,
+  "greedy_mean_tokens_all": 128.1,
+  "greedy_mean_tokens_correct": 114.8,
+  "greedy_mean_tokens_wrong": 129.05,
+  "greedy_error_breakdown": {
+    "invalid_numbers_used": 142,
+    "ok": 20,
+    "syntax_error": 1,
+    "wrong_value": 137
+  },
+  "n_samples_per_problem_min": 8,
+  "sampled_pass_at_k": {
+    "pass@1": 0.055833,
+    "pass@2": 0.093929,
+    "pass@4": 0.142381,
+    "pass@8": 0.196667
+  },
+  "sampled_format_ok_rate": 0.997083,
+  "sampled_mean_tokens_all": 128.06,
+  "sampled_mean_tokens_correct": 113.02,
+  "sampled_mean_tokens_wrong": 128.95,
+  "sampled_truncated_rate": 0.002917,
+  "sampled_error_breakdown": {
+    "disallowed_node": 2,
+    "invalid_numbers_used": 940,
+    "missing_tags": 7,
+    "ok": 134,
+    "syntax_error": 28,
+    "wrong_value": 1289
+  },
+  "run_name": "m4_sft_dr_grpo_stable",
+  "split": "test_ood",
+  "model_name": "Qwen/Qwen2.5-1.5B",
+  "adapter_path": "outputs/m4_sft_dr_grpo_stable",
+  "seed": 42,
+  "max_new_tokens": 384,
+  "elapsed_seconds": 1372.17
+}
