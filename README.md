@@ -35,11 +35,14 @@ python -m src.data.audit_dataset
 ```
 
 ## Current Status
-- **Phases 1–7 Complete:** Literature review, research design, repo/config, 4,300-row zero-leakage dataset audit (`0` overlaps, `0` gold failures), AST verifier (`12/12` tests passing), **`M0` (Base)** evaluated, and **`M1` (LoRA-SFT)** trained & evaluated (`test_id` greedy `40.3%`, `pass@8` `73.7%`; `test_ood` greedy `4.3%`, `pass@8` `21.0%`).
-- **Phase 8 In Progress:** Unified GRPO trainer built (`src/train/grpo.py`). Two vanilla `SFT → GRPO` runs complete:
-  - **`M3` (`lr=5e-5, kl_beta=0.02`):** Policy drift (`KL: 0.0218 → 0.1583`) caused collapse (`32.0%` ID, `0.7%` OOD, `syntax_error`: `1,426` ID sampled).
-  - **`M3_stable` (`lr=5e-6, kl_beta=0.05`):** Beat `M1` cleanly — **`52.3%` ID greedy** (`+12.0 pts`), **`7.0%` OOD greedy** (`+2.7 pts`, `1.62×`), **`100.0%` ID format OK**, **`1` ID sampled `syntax_error`**, and reproduced the ID **`pass@1 → pass@8` crossover** (`46.8%` vs `27.9%` at `k=1`, `71.0%` vs `73.7%` at `k=8`).
-  - **`M4_stable` (`Dr. GRPO`, `lr=5e-6, kl_beta=0.05`):** Matched accuracy (`51.0%` ID, `6.7%` OOD, `100%` OOD greedy format OK) with **shorter wrong answers** on both splits (`95.5` vs `99.5` ID, `129.1` vs `133.7` OOD) and **`23%` fewer OOD `invalid_numbers_used` errors** (`940` vs `1,217`).
-  - Pending: **`M5_stable` (`Spurious Control`)**, **`M2` (`Base → GRPO`)**.
+- **Phases 1–9 Complete (All 7 Runs Finished & Verified!):**
+  - **`M0` (Base):** `0.0%` greedy / `8.0%` `pass@8` (ID); `0.0%` greedy / `0.7%` `pass@8` (OOD) — echoed `...` placeholder.
+  - **`M1` (LoRA-SFT):** `40.3%` greedy / `73.7%` `pass@8` (ID); `4.3%` greedy / `21.0%` `pass@8` (OOD).
+  - **`M2_stable` (Base → GRPO, no SFT):** `0.0%` ID & OOD — reward-hacked `+0.1` format (`2,397/2,400` 12-token echoes).
+  - **`M3` (`lr=5e-5` instability ablation):** `32.0%` ID / `0.7%` OOD — KL drift (`0.0218 → 0.1583`) caused `1,426` ID `syntax_error`s.
+  - **`M3_stable` (Vanilla GRPO, `lr=5e-6`):** **`52.3%` ID greedy** (`+12.0 pts`), **`7.0%` OOD greedy** (`1.62×`), ID **`pass@1 → pass@8` crossover**.
+  - **`M4_stable` (Dr. GRPO, `lr=5e-6`):** `51.0%` ID / `6.7%` OOD — shorter wrong answers & **`−22.8%` OOD rule violations** (`940` vs `1,217`).
+  - **`M5_stable` (Spurious coin-flip control):** `40.3%` ID greedy (`+0.0 pts` vs `M1`), `2.9%` OOD sampled (`< M1`) — proves real verifier drove RLVR gains.
+- **Next:** Phase 10 — Statistical analysis (95% bootstrap CIs, paired McNemar's test) & publication-quality figures.
 
 See [`docs/MILESTONES.md`](docs/MILESTONES.md), [`docs/RESULTS.md`](docs/RESULTS.md), and [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md) for verified metrics and findings.

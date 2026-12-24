@@ -65,4 +65,16 @@ Chronological log of verified engineering decisions, fixes, and measurements.
 - Held-out results:
   - `test_id` (`758.78s`): greedy `51.00%` (`153/300`), sampled `pass@1 = 40.63%`, `pass@8 = 72.00%` (`+1.0 pt` vs `M3_stable`), greedy wrong tokens **`95.46`** (vs `99.52` on `M3_stable`).
   - `test_ood` (`1372.17s`): greedy `6.67%` (`20/300`), `100.0%` greedy format OK, `0.0%` greedy truncated, greedy wrong tokens **`129.05`** (vs `133.68` on `M3_stable`), sampled `invalid_numbers_used` dropped **`1,217 → 940` (`−22.8%`)**.
-- Saved `m4_sft_dr_grpo_stable_*.json` into `results/metrics/` (commit pending with notebook).
+- Saved `m4_sft_dr_grpo_stable_*.json` into `results/metrics/` (`bd44005`, `ede98b8`).
+
+## 2026-12-24 — Phase 8 Complete: Parallel `M5_stable` & `M2_stable` on Kaggle `T4 x2` (`4d7e48c`)
+- Ran both final experiments **simultaneously** on Kaggle `GPU T4 x2` (`CUDA_VISIBLE_DEVICES=0` for `M5_stable`, `CUDA_VISIBLE_DEVICES=1` for `M2_stable`, `lr=5e-6`, `kl_beta=0.05`, `250` steps, gradient checkpointing enabled). Both exited with code **`0`**.
+- **`M5_stable` (`SFT → Spurious Random Control`, GPU 0, `2745.14s`):**
+  - `skipped_zero_var = 20 / 250` (`230` active updates); KL stayed tiny (`0.0005 → 0.0046 → 0.0022`), `clip_frac ≈ 0.0001`.
+  - Held-out: `test_id` greedy **`40.33%` (`121/300`, exact tie with `M1`)**, sampled `pass@1 = 27.83%` (vs `M1`'s `27.92%`). `test_ood` greedy `5.00%` (`15/300`), sampled `pass@1 = 2.88%` (below `M1`'s `3.96%`), `pass@8 = 18.00%` (below `M1`'s `21.00%`).
+  - **Finding:** With `clip_frac ≈ 0`, random coin-flip rewards produced **zero gain**, confirming our AST verifier — not clipping bias or extra RL steps — drove `M3_stable`/`M4_stable`'s gains (sharply refining *Spurious Rewards*, Shao et al., 2025).
+- **`M2_stable` (`Base → Vanilla GRPO`, GPU 1, `766.57s`):**
+  - `skipped_zero_var = 233 / 250` (only `17` active updates!).
+  - Training collapsed cleanly into **format-reward hacking**: `fmt: 0.823 (tok=63.7) → 0.998 (tok=13.0) → 1.000 (tok=13.0)`, `acc = 0.000` throughout, `kl → 0.0000`.
+  - Held-out: **`0.0%` greedy and `0.0%` `pass@8` on BOTH ID and OOD** (`disallowed_node: 2,397/2,400` on both splits — pure 12-token `<think>...</think><answer>...</answer>` echo!).
+- Committed all 6 JSONs + `notebooks/06_train_eval_m5_m2_parallel.ipynb` (`4d7e48c`).

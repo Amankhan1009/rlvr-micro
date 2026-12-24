@@ -127,3 +127,29 @@
 | `contains_equals` | 0 | **0** | 2 | 0 | 1 | **0** |
 
 - **Key trade-off discovered:** `M4_stable` (`Dr. GRPO`) cut **`invalid_numbers_used` sharply** on both ID (`817 → 731`) and OOD (`1,217 → 940`, **`−22.8%`**) and trimmed OOD `syntax_error` even below `M1` (`34 → 28`), while `M3_stable` (`vanilla`, larger effective KL drift `0.0038` vs `0.0032`) converted more valid attempts into exact target matches (`wrong_value`: `455` vs `686` ID, `971` vs `1,289` OOD).
+
+---
+
+## `M2_stable` — Base → Vanilla GRPO (`lr=5e-6`, `kl_beta=0.05`, no SFT warmup)
+
+### 1. Textbook Format-Reward Hacking Trap (`0.0%` Math, `99.9%` Echo)
+- Starting from `M0` (which only echoed `...` under greedy decoding, `21.2%` sampled format OK), pure RL discovered that emitting the 12-token placeholder `<think>...</think>\n<answer>...</answer>` reliably earned **`+0.1` format reward** with zero risk of `0.0`.
+- **Training collapse signature:**
+  - Steps `1–50`: `fmt = 0.823`, `mean_tokens = 63.7`, `acc = 0.000`, `KL = 0.0133`
+  - Steps `51–150`: `fmt = 0.998`, `mean_tokens = 13.0`, `acc = 0.000`, `KL = 0.0010`
+  - Steps `151–250`: `fmt = 1.000`, `mean_tokens = 13.0`, `acc = 0.000`, `KL = 0.0000`
+- **Held-out error breakdown (`n = 2,400` sampled per split):**
+  - `test_id`: `disallowed_node = 2,397`, `malformed_tag_order = 3`, **`ok = 0`** (`pass@8` destroyed: `8.0% → 0.0%`!)
+  - `test_ood`: `disallowed_node = 2,397`, `multiple_tags = 2`, `malformed_tag_order = 1`, **`ok = 0`** (`pass@8` destroyed: `0.7% → 0.0%`!)
+- **Lesson for future RLVR designs:** Even a tiny `+0.1` non-empty tag bonus creates a deadly local optimum for raw `1.5B` base models without SFT warmup.
+
+---
+
+## `M5_stable` — SFT → Spurious Random Control (`lr=5e-6`, `kl_beta=0.05`)
+
+### 1. Random Coin-Flip Reward Produced Zero Real Gain
+- **Sampled error breakdown (`n = 2,400` per split):**
+  - `test_id`: `ok = 668` (vs `M1`'s `670`, `M3_stable`'s **`1,122`**), `wrong_value = 1,047`, `invalid_numbers_used = 668`, `disallowed_node = 13`, `contains_equals = 2`, `division_by_zero = 1`, `missing_tags = 1`
+  - `test_ood`: `ok = 69` (vs `M1`'s `95`, `M3_stable`'s **`157`**), `wrong_value = 1,569`, `invalid_numbers_used = 735`, `syntax_error = 17`, `disallowed_node = 6`, `division_by_zero = 2`, `contains_equals = 1`, `missing_tags = 1`
+- **Interesting side effect:** Random reward actually trimmed `invalid_numbers_used` (`948 → 668` ID, `1,086 → 735` OOD) while inflating `wrong_value` (`765 → 1,047` ID, `1,169 → 1,569` OOD) — meaning noisy RL shifts surface style slightly without improving mathematical correctness!
+- **Crucial tie-in to *Spurious Rewards* (Shao et al., 2025):** Because `clip_frac` stayed near zero (`0.0000–0.0001`), the clipping-bias mechanism couldn't amplify hidden priors — providing a crisp negative control against which `M3_stable`'s **`+12.0 pt` ID greedy / `+18.9 pt` ID sampled** gains stand out cleanly.

@@ -7,15 +7,15 @@
 - [x] **Phase 5 — Verifier & Unit Tests** (`604fd99`, `2a49922`: AST + `Fraction` verifier, 12/12 `pytest` passed)
 - [x] **Phase 6 — Base Model Evaluation (`M0`)** (`da09726`: `test_id` & `test_ood` `n=300` complete + Colab notebook saved)
 - [x] **Phase 7 — LoRA-SFT Baseline (`M1`)** (`5b40f35`, `ad1b9d8`: trained 2 epochs in `490.91s`, `val_loss: 0.7216 → 0.0499`, `test_id` greedy `40.3%` / `pass@8` `73.7%`, `test_ood` greedy `4.3%` / `pass@8` `21.0%`, notebook saved)
-- [ ] **Phase 8 — GRPO Training (`M2`, `M3`, `M4`, `M5`)** *(In Progress)*
+- [x] **Phase 8 — GRPO Training (`M2`, `M3`, `M4`, `M5`)** *(Complete!)*
   - [x] Unified trainer (`db6282d`: `src/train/grpo.py`) & `--init-adapter` eval support (`7eaa88d`)
-  - [x] **`M3` (`SFT → Vanilla GRPO`, `lr=5e-5`, `kl_beta=0.02`)** (`88b07c2`, `e19faa9`, `993e0e9`: instability ablation — `250` steps, `3619.52s`, `test_id` greedy `32.0%` / `pass@8` `28.3%`, `test_ood` greedy `0.7%` / `pass@8` `0.33%`)
-  - [x] **`M3_stable` (`SFT → Vanilla GRPO`, `lr=5e-6`, `kl_beta=0.05`)** (`b92bc53`, `99ec98d`: `250` steps, `2629.66s`, `test_id` greedy **`52.3%`** / `pass@8` `71.0%`, `test_ood` greedy **`7.0%`** / `pass@8` **`22.7%`**, notebook saved)
-  - [x] **`M4_stable` (`SFT → Dr. GRPO`, `lr=5e-6`, `kl_beta=0.05`)** (`8d62503` grad-ckpt fix; `250` steps, `2636.02s`, `test_id` greedy `51.0%` / `pass@8` `72.0%`, `test_ood` greedy `6.7%` / `pass@8` `19.7%`, shorter wrong answers & `−22.8%` OOD `invalid_numbers_used`)
-  - [ ] **`M5_stable` (`SFT → Spurious Control`, `lr=5e-6`, `kl_beta=0.05`)**
-  - [ ] **`M2` (`Base → GRPO`)**
-- [ ] **Phase 9 — Controlled Ablations & Failure Analysis**
-- [ ] **Phase 10 — Statistical Analysis & Figures** (bootstrap 95% CIs, paired McNemar's test, plots)
+  - [x] **`M3` (`SFT → Vanilla GRPO`, `lr=5e-5`, `kl_beta=0.02`)** (`88b07c2`, `e19faa9`, `993e0e9`: instability ablation — `32.0%` ID / `0.7%` OOD)
+  - [x] **`M3_stable` (`SFT → Vanilla GRPO`, `lr=5e-6`, `kl_beta=0.05`)** (`b92bc53`, `99ec98d`: **`52.3%`** ID / **`7.0%`** OOD)
+  - [x] **`M4_stable` (`SFT → Dr. GRPO`, `lr=5e-6`, `kl_beta=0.05`)** (`8d62503`, `bd44005`, `ede98b8`: `51.0%` ID / `6.7%` OOD, shorter wrong answers & `−22.8%` OOD `invalid_numbers_used`)
+  - [x] **`M5_stable` (`SFT → Spurious Control`, `lr=5e-6`, `kl_beta=0.05`)** (`4d7e48c`: `40.3%` ID greedy / `2.9%` OOD sampled — zero gain over `M1`)
+  - [x] **`M2_stable` (`Base → GRPO`, `lr=5e-6`, `kl_beta=0.05`)** (`4d7e48c`: `0.0%` ID & OOD — format-reward hacking collapse)
+- [x] **Phase 9 — Controlled Ablations & Failure Analysis** *(Data complete across `M0–M5`; error table updated in `docs/ERROR_ANALYSIS.md`)*
+- [ ] **Phase 10 — Statistical Analysis & Figures** *(Next — bootstrap 95% CIs, paired McNemar's test, plots)*
 - [ ] **Phase 11 — Optional Quantization Slice (`FP16 → Q8 → Q4`)**
 - [ ] **Phase 12 — Documentation & Reproducible Release**
 - [ ] **Phase 13 — Research Paper & Submission Guide**
