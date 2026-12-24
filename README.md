@@ -1,6 +1,7 @@
 # rlvr-micro
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612204.svg)](https://doi.org/10.5281/zenodo.25612204)
+[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612204.svg)](https://doi.org/10.5281/zenodo.25612204)
+[![Preprint PDF DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612651.svg)](https://doi.org/10.5281/zenodo.25612651)
 
 **Empirical study of Reinforcement Learning with Verifiable Rewards (GRPO) on small open language models (`Qwen2.5-1.5B`) under a fixed, modest LoRA compute budget.**
 
