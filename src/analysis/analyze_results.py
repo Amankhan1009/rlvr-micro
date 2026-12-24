@@ -141,10 +141,10 @@ def plot_fig1_greedy_ci(evals: dict[str, dict[str, dict[str, Any]]]) -> None:
             label=title,
             error_kw={"elinewidth": 1.1, "ecolor": "#222222"},
         )
-        for b, val in zip(bars, means):
+        for b, val, hi_err in zip(bars, means, err_hi):
             ax.text(
                 b.get_x() + b.get_width() / 2,
-                val + 1.8 if val < 45 else val + 6.5,
+                val + hi_err + 1.0,
                 f"{val:.1f}%",
                 ha="center",
                 va="bottom",
@@ -196,7 +196,7 @@ def plot_fig2_pass_at_k(evals: dict[str, dict[str, dict[str, Any]]]) -> None:
     axes[1].set_ylim(-1, 28)
 
     handles, leg_labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, leg_labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.06))
+    fig.legend(handles, leg_labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.14))
     fig.suptitle("Reasoning Boundary Curves: Unbiased pass@k (n = 8 samples/problem, T = 0.8)", fontweight="bold", y=1.02)
     fig.tight_layout()
     save_fig(fig, "fig2_pass_at_k_curves")
