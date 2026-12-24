@@ -11,9 +11,9 @@
   - [x] Unified trainer (`db6282d`: `src/train/grpo.py`) & `--init-adapter` eval support (`7eaa88d`)
   - [x] **`M3` (`SFT → Vanilla GRPO`, `lr=5e-5`, `kl_beta=0.02`)** (`88b07c2`, `e19faa9`, `993e0e9`: instability ablation — `250` steps, `3619.52s`, `test_id` greedy `32.0%` / `pass@8` `28.3%`, `test_ood` greedy `0.7%` / `pass@8` `0.33%`)
   - [x] **`M3_stable` (`SFT → Vanilla GRPO`, `lr=5e-6`, `kl_beta=0.05`)** (`b92bc53`, `99ec98d`: `250` steps, `2629.66s`, `test_id` greedy **`52.3%`** / `pass@8` `71.0%`, `test_ood` greedy **`7.0%`** / `pass@8` **`22.7%`**, notebook saved)
-  - [ ] **`M2` (`Base → GRPO`)**
-  - [ ] **`M4_stable` (`SFT → Dr. GRPO`, `lr=5e-6`, `kl_beta=0.05`)**
+  - [x] **`M4_stable` (`SFT → Dr. GRPO`, `lr=5e-6`, `kl_beta=0.05`)** (`8d62503` grad-ckpt fix; `250` steps, `2636.02s`, `test_id` greedy `51.0%` / `pass@8` `72.0%`, `test_ood` greedy `6.7%` / `pass@8` `19.7%`, shorter wrong answers & `−22.8%` OOD `invalid_numbers_used`)
   - [ ] **`M5_stable` (`SFT → Spurious Control`, `lr=5e-6`, `kl_beta=0.05`)**
+  - [ ] **`M2` (`Base → GRPO`)**
 - [ ] **Phase 9 — Controlled Ablations & Failure Analysis**
 - [ ] **Phase 10 — Statistical Analysis & Figures** (bootstrap 95% CIs, paired McNemar's test, plots)
 - [ ] **Phase 11 — Optional Quantization Slice (`FP16 → Q8 → Q4`)**

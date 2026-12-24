@@ -56,3 +56,13 @@ Chronological log of verified engineering decisions, fixes, and measurements.
   - `test_id` (`657.11s`): greedy **`52.33%` (`157/300`, `+12.0 pts` vs `M1`)**, sampled `pass@1 = 46.75%` (`+18.8 pts`), **`pass@8 = 71.0%`** (vs `M1`'s `73.7%` — classic **ID `pass@1 → pass@8` crossover**!), format OK **`100.0%`**, truncated **`0.0%`**, `syntax_error` dropped **`1,426 → 1`**.
   - `test_ood` (`1228.4s`): greedy **`7.00%` (`21/300`, `1.62×` vs `M1`)**, sampled `pass@1 = 6.54%` (`1.65×`), **`pass@8 = 22.67%`** (beats `M1` at **every `k`**, `1..8`!).
 - Committed `m3_sft_grpo_stable_*.json` (`b92bc53`) and `notebooks/04_train_eval_grpo_m3_stable.ipynb` (`99ec98d`). Backed up `m3_sft_grpo_stable_adapter.zip` locally outside Git.
+
+## 2026-12-24 — `M4_stable` (`SFT → Dr. GRPO`) & OOM Fix (`8d62503`)
+- **Issue caught on Colab T4:** First `M4_stable` attempt hit `CUDA out of memory` at step `115/250` during `model(input_ids=full_ids).logits` (`Qwen2.5`'s `151,936`-token vocab × `G=6` long rollout).
+- **Permanent fix (`8d62503`):** Enabled `model.enable_input_require_grads()` and `gradient_checkpointing_enable(use_reentrant=False)` in `src/train/grpo.py` (+ `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`). Zero math change, prevented OOM completely, and ran at **`10.54s/it`**.
+- Completed `M4_stable` on Colab T4 (`250` steps, `lr=5e-6`, `kl_beta=0.05`, `loss=dr_grpo`, `2636.02s`, **`skipped_zero_var = 96 / 250`**, `154` active updates).
+  - In-training accuracy: `27.0%` (`1–50`) → `33.0%` (`51–150`) → `40.7%` (`151–250`); KL stayed even lower than `M3_stable` (`0.0032` vs. `0.0038`), `clip_frac = 0.0000`.
+- Held-out results:
+  - `test_id` (`758.78s`): greedy `51.00%` (`153/300`), sampled `pass@1 = 40.63%`, `pass@8 = 72.00%` (`+1.0 pt` vs `M3_stable`), greedy wrong tokens **`95.46`** (vs `99.52` on `M3_stable`).
+  - `test_ood` (`1372.17s`): greedy `6.67%` (`20/300`), `100.0%` greedy format OK, `0.0%` greedy truncated, greedy wrong tokens **`129.05`** (vs `133.68` on `M3_stable`), sampled `invalid_numbers_used` dropped **`1,217 → 940` (`−22.8%`)**.
+- Saved `m4_sft_dr_grpo_stable_*.json` into `results/metrics/` (commit pending with notebook).

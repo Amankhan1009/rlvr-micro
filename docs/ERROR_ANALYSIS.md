@@ -103,3 +103,27 @@
 | `division_by_zero` | 1 | 0 | 1 | 0 | 0 | 0 |
 
 - **What `M3_stable` fixed vs. what remains:** On ID, `wrong_value` fell **`765 → 455` (`−40.5%`)** and `invalid_numbers_used` fell **`948 → 817` (`−13.8%`)**. On OOD, `wrong_value` fell **`1,169 → 971` (`−16.9%`)**, while `invalid_numbers_used` ticked up slightly (`1,086 → 1,217`) as the model attempted harder 5-number compositions — making **constraint satisfaction (exact number usage)** the dominant remaining failure mode.
+
+---
+
+## `M4_stable` — SFT → Dr. GRPO (`lr=5e-6`, `kl_beta=0.05`, `250` steps)
+
+### 1. Length-Bias Fix (H2) & Constraint-Violation Reduction
+- Compared 1-to-1 against `M3_stable` (`vanilla`), `Dr. GRPO` produced **shorter mean responses and shorter wrong answers** on every split and decoding mode:
+  - ID greedy wrong: **`95.46` vs. `99.52`** tokens (`−4.06`) | ID sampled wrong: **`96.41` vs. `98.34`** (`−1.93`)
+  - OOD greedy wrong: **`129.05` vs. `133.68`** tokens (`−4.63`) | OOD sampled wrong: **`128.95` vs. `130.83`** (`−1.88`)
+- On `test_ood`, `M4_stable` achieved **`100.0%` greedy format OK** and **`0.0%` greedy truncation** (vs. `99.7%` / `0.3%` on `M3_stable`).
+
+### 2. Sampled Error Comparison (`M1` vs. `M3_stable` vs. `M4_stable`, `n = 2,400` per split)
+
+| Verifier `error_type` | `M1` ID | `M3_stable` ID | **`M4_stable` ID** | `M1` OOD | `M3_stable` OOD | **`M4_stable` OOD** |
+|---|---:|---:|---:|---:|---:|---:|
+| `ok` | 670 | **1,122** | 975 | 95 | **157** | 134 |
+| `invalid_numbers_used` | 948 | 817 | **731** | 1,086 | 1,217 | **940** |
+| `wrong_value` | 765 | **455** | 686 | 1,169 | **971** | 1,289 |
+| `syntax_error` | 2 | **1** | 2 | 34 | 45 | **28** |
+| `disallowed_node` | 13 | 4 | **3** | 15 | **2** | **2** |
+| `missing_tags` | 1 | **0** | 1 | 1 | 7 | 7 |
+| `contains_equals` | 0 | **0** | 2 | 0 | 1 | **0** |
+
+- **Key trade-off discovered:** `M4_stable` (`Dr. GRPO`) cut **`invalid_numbers_used` sharply** on both ID (`817 → 731`) and OOD (`1,217 → 940`, **`−22.8%`**) and trimmed OOD `syntax_error` even below `M1` (`34 → 28`), while `M3_stable` (`vanilla`, larger effective KL drift `0.0038` vs `0.0032`) converted more valid attempts into exact target matches (`wrong_value`: `455` vs `686` ID, `971` vs `1,289` OOD).
