@@ -1,0 +1,26 @@
+# Results Directory Index
+
+All verified evaluation summaries, training logs, and dataset audits for **`rlvr-micro`**, organized by model run.
+
+## Dataset Audit
+- [`metrics/dataset_audit.json`](metrics/dataset_audit.json) — 4,300 unique Countdown puzzles, `0` internal duplicates, `0` cross-split overlaps (all 10 pairs), `4,300 / 4,300` gold answers verified.
+
+## Per-Model Metric Folders
+
+| Run ID | Model Folder | ID Greedy `pass@1` | OOD Greedy `pass@1` | Files |
+|---|---|---:|---:|---|
+| **`M0` Base** | [`metrics/m0_base/`](metrics/m0_base/) | `0.000` (`0/300`) | `0.000` (`0/300`) | [`test_id`](metrics/m0_base/m0_base_test_id.json) · [`test_ood`](metrics/m0_base/m0_base_test_ood.json) |
+| **`M1` LoRA-SFT** | [`metrics/m1_sft/`](metrics/m1_sft/) | `0.403` (`121/300`) | `0.043` (`13/300`) | [`train_log`](metrics/m1_sft/m1_sft_train_log.json) · [`test_id`](metrics/m1_sft/m1_sft_test_id.json) · [`test_ood`](metrics/m1_sft/m1_sft_test_ood.json) |
+| **`M2_stable` Base → GRPO** | [`metrics/m2_base_grpo_stable/`](metrics/m2_base_grpo_stable/) | `0.000` (`0/300`) | `0.000` (`0/300`) | [`train_log`](metrics/m2_base_grpo_stable/m2_base_grpo_stable_train_log.json) · [`test_id`](metrics/m2_base_grpo_stable/m2_base_grpo_stable_test_id.json) · [`test_ood`](metrics/m2_base_grpo_stable/m2_base_grpo_stable_test_ood.json) |
+| **`M3` SFT → GRPO (`lr=5e-5`)** | [`metrics/m3_sft_grpo/`](metrics/m3_sft_grpo/) | `0.320` (`96/300`) | `0.007` (`2/300`) | [`train_log`](metrics/m3_sft_grpo/m3_sft_grpo_train_log.json) · [`test_id`](metrics/m3_sft_grpo/m3_sft_grpo_test_id.json) · [`test_ood`](metrics/m3_sft_grpo/m3_sft_grpo_test_ood.json) |
+| **`M3_stable` SFT → GRPO (`lr=5e-6`)** | [`metrics/m3_sft_grpo_stable/`](metrics/m3_sft_grpo_stable/) | **`0.523`** (`157/300`) | **`0.070`** (`21/300`) | [`train_log`](metrics/m3_sft_grpo_stable/m3_sft_grpo_stable_train_log.json) · [`test_id`](metrics/m3_sft_grpo_stable/m3_sft_grpo_stable_test_id.json) · [`test_ood`](metrics/m3_sft_grpo_stable/m3_sft_grpo_stable_test_ood.json) |
+| **`M4_stable` SFT → Dr. GRPO (`lr=5e-6`)** | [`metrics/m4_sft_dr_grpo_stable/`](metrics/m4_sft_dr_grpo_stable/) | `0.510` (`153/300`) | `0.067` (`20/300`) | [`train_log`](metrics/m4_sft_dr_grpo_stable/m4_sft_dr_grpo_stable_train_log.json) · [`test_id`](metrics/m4_sft_dr_grpo_stable/m4_sft_dr_grpo_stable_test_id.json) · [`test_ood`](metrics/m4_sft_dr_grpo_stable/m4_sft_dr_grpo_stable_test_ood.json) |
+| **`M5_stable` SFT → Spurious (`lr=5e-6`)** | [`metrics/m5_sft_spurious_stable/`](metrics/m5_sft_spurious_stable/) | `0.403` (`121/300`) | `0.050` (`15/300`) | [`train_log`](metrics/m5_sft_spurious_stable/m5_sft_spurious_stable_train_log.json) · [`test_id`](metrics/m5_sft_spurious_stable/m5_sft_spurious_stable_test_id.json) · [`test_ood`](metrics/m5_sft_spurious_stable/m5_sft_spurious_stable_test_ood.json) |
+
+## Figures
+- [`figures/`](figures/) — Publication-quality plots generated in **Phase 10** (*upcoming*).
+
+## Related Documentation
+- [`../docs/RESULTS.md`](../docs/RESULTS.md) — Full ID/OOD comparison tables and training-curve summaries.
+- [`../docs/ERROR_ANALYSIS.md`](../docs/ERROR_ANALYSIS.md) — Verifier error breakdowns and qualitative failure quotes.
+- [`../README.md`](../README.md) — Back to repository root.

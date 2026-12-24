@@ -46,26 +46,26 @@ All numbers below come directly from tracked JSON summaries in `results/metrics/
 | `M5_stable` SFT → Spurious (`lr=5e-6`) | `test_ood` | 0.050000 (`15/300`) | **1.000000** | **0.000000** | 122.32 / 116.13 / 122.65 |
 
 ## Training Summary (`M1`, `M2_stable`, `M3`, `M3_stable`, `M4_stable`, `M5_stable`)
-- **`M1` LoRA-SFT** ([`m1_sft_train_log.json`](../results/metrics/m1_sft_train_log.json)): `2` epochs (`188` steps), `1,500` train / `200` val, `490.91s` (Colab T4), `val_loss`: **`0.721591` → `0.049922`**.
-- **`M2_stable` Base → Vanilla GRPO (`lr=5e-6, kl_beta=0.05`)** ([`m2_base_grpo_stable_train_log.json`](../results/metrics/m2_base_grpo_stable_train_log.json)): `250` steps (`G=6`, `ppo_epochs=2`), `766.57s` (Kaggle T4×2, GPU 1), **`skipped_zero_var_steps = 233 / 250`** (`17` active updates). In-training trend:
+- **`M1` LoRA-SFT** ([`m1_sft_train_log.json`](../results/metrics/m1_sft/m1_sft_train_log.json)): `2` epochs (`188` steps), `1,500` train / `200` val, `490.91s` (Colab T4), `val_loss`: **`0.721591` → `0.049922`**.
+- **`M2_stable` Base → Vanilla GRPO (`lr=5e-6, kl_beta=0.05`)** ([`m2_base_grpo_stable_train_log.json`](../results/metrics/m2_base_grpo_stable/m2_base_grpo_stable_train_log.json)): `250` steps (`G=6`, `ppo_epochs=2`), `766.57s` (Kaggle T4×2, GPU 1), **`skipped_zero_var_steps = 233 / 250`** (`17` active updates). In-training trend:
   - Steps `1–50`: reward `0.082`, acc `0.000`, fmt `0.823`, tok `63.7`, KL `0.0133`, clip `0.0000`
   - Steps `51–150`: reward `0.100`, acc `0.000`, fmt `0.998`, tok `13.0`, KL `0.0010`, clip `0.0000`
   - Steps `151–250`: reward `0.100`, acc `0.000`, fmt `1.000`, tok `13.0`, KL `0.0000`, clip `0.0000`
-- **`M3` SFT → Vanilla GRPO (`lr=5e-5, kl_beta=0.02`)** ([`m3_sft_grpo_train_log.json`](../results/metrics/m3_sft_grpo_train_log.json)): `250` steps (`G=6`, `ppo_epochs=2`), `3619.52s` (Kaggle T4×2, single GPU), **`skipped_zero_var_steps = 145 / 250`** (`105` active updates). In-training trend:
+- **`M3` SFT → Vanilla GRPO (`lr=5e-5, kl_beta=0.02`)** ([`m3_sft_grpo_train_log.json`](../results/metrics/m3_sft_grpo/m3_sft_grpo_train_log.json)): `250` steps (`G=6`, `ppo_epochs=2`), `3619.52s` (Kaggle T4×2, single GPU), **`skipped_zero_var_steps = 145 / 250`** (`105` active updates). In-training trend:
   - Steps `1–50`: reward `0.356`, acc `0.257`, fmt `0.993`, tok `109.2`, KL `0.0218`, clip `0.0033`
   - Steps `51–150`: reward `0.367`, acc `0.270`, fmt `0.975`, tok `107.2`, KL `0.0730`, clip `0.0030`
   - Steps `151–250`: reward `0.478`, acc `0.380`, fmt `0.977`, tok `95.4`, KL `0.1583`, clip `0.0112`
-- **`M3_stable` SFT → Vanilla GRPO (`lr=5e-6, kl_beta=0.05`)** ([`m3_sft_grpo_stable_train_log.json`](../results/metrics/m3_sft_grpo_stable_train_log.json)): `250` steps (`G=6`, `ppo_epochs=2`), `2629.66s` (Kaggle T4×2, single GPU), **`skipped_zero_var_steps = 102 / 250`** (`148` active updates). In-training trend:
+- **`M3_stable` SFT → Vanilla GRPO (`lr=5e-6, kl_beta=0.05`)** ([`m3_sft_grpo_stable_train_log.json`](../results/metrics/m3_sft_grpo_stable/m3_sft_grpo_stable_train_log.json)): `250` steps (`G=6`, `ppo_epochs=2`), `2629.66s` (Kaggle T4×2, single GPU), **`skipped_zero_var_steps = 102 / 250`** (`148` active updates). In-training trend:
   - Steps `1–50`: reward `0.377`, acc `0.277`, fmt `1.000`, tok `94.3`, KL `0.0005`, clip `0.0000`
   - Steps `51–150`: reward `0.435`, acc `0.335`, fmt `1.000`, tok `88.8`, KL `0.0025`, clip `0.0000`
   - Steps `151–250`: reward `0.570`, acc `0.470`, fmt `0.998`, tok `87.1`, KL `0.0038`, clip `0.0000`
-- **`M4_stable` SFT → Dr. GRPO (`lr=5e-6, kl_beta=0.05`)** ([`m4_sft_dr_grpo_stable_train_log.json`](../results/metrics/m4_sft_dr_grpo_stable_train_log.json)): `250` steps (`G=6`, `ppo_epochs=2`), `2636.02s` (Colab T4, gradient checkpointing), **`skipped_zero_var_steps = 96 / 250`** (`154` active updates). In-training trend:
+- **`M4_stable` SFT → Dr. GRPO (`lr=5e-6, kl_beta=0.05`)** ([`m4_sft_dr_grpo_stable_train_log.json`](../results/metrics/m4_sft_dr_grpo_stable/m4_sft_dr_grpo_stable_train_log.json)): `250` steps (`G=6`, `ppo_epochs=2`), `2636.02s` (Colab T4, gradient checkpointing), **`skipped_zero_var_steps = 96 / 250`** (`154` active updates). In-training trend:
   - Steps `1–50`: reward `0.370`, acc `0.270`, fmt `1.000`, tok `97.8`, KL `0.0004`, clip `0.0000`
   - Steps `51–150`: reward `0.430`, acc `0.330`, fmt `0.997`, tok `91.6`, KL `0.0018`, clip `0.0000`
   - Steps `151–250`: reward `0.507`, acc `0.407`, fmt `1.000`, tok `87.8`, KL `0.0032`, clip `0.0000`
-- **`M5_stable` SFT → Spurious Control (`lr=5e-6, kl_beta=0.05`)** ([`m5_sft_spurious_stable_train_log.json`](../results/metrics/m5_sft_spurious_stable_train_log.json)): `250` steps (`G=6`, `ppo_epochs=2`, random coin-flip reward), `2745.14s` (Kaggle T4×2, GPU 0), **`skipped_zero_var_steps = 20 / 250`** (`230` active updates). In-training trend (fake coin-flip `acc`):
+- **`M5_stable` SFT → Spurious Control (`lr=5e-6, kl_beta=0.05`)** ([`m5_sft_spurious_stable_train_log.json`](../results/metrics/m5_sft_spurious_stable/m5_sft_spurious_stable_train_log.json)): `250` steps (`G=6`, `ppo_epochs=2`, random coin-flip reward), `2745.14s` (Kaggle T4×2, GPU 0), **`skipped_zero_var_steps = 20 / 250`** (`230` active updates). In-training trend (fake coin-flip `acc`):
   - Steps `1–50`: reward `0.610`, fake_acc `0.510`, fmt `1.000`, tok `97.5`, KL `0.0005`, clip `0.0000`
   - Steps `51–150`: reward `0.575`, fake_acc `0.475`, fmt `1.000`, tok `88.7`, KL `0.0046`, clip `0.0001`
   - Steps `151–250`: reward `0.593`, fake_acc `0.493`, fmt `1.000`, tok `88.2`, KL `0.0022`, clip `0.0001`
 
-*(All JSON sources in [`results/metrics/`](../results/metrics/). Rounded `1.000` for `M5_stable` sampled Format OK is `0.999583`; rounded `0.000` for `M5_stable` sampled Truncated is `0.000417`; rounded `0.000` for `M2_stable` OOD sampled Truncated is `0.000417`.)*
+*(All JSON sources indexed in [`results/README.md`](../results/README.md). Rounded `1.000` for `M5_stable` sampled Format OK is `0.999583`; rounded `0.000` for `M5_stable` sampled Truncated is `0.000417`; rounded `0.000` for `M2_stable` OOD sampled Truncated is `0.000417`.)*

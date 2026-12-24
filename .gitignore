@@ -33,6 +33,8 @@ data/processed/*.jsonl
 
 # Keep lightweight evaluation JSON/CSV and figures tracked
 !results/metrics/*.json
+!results/metrics/**/*.json
 !results/metrics/*.csv
+!results/metrics/**/*.csv
 !results/figures/*.png
 !results/figures/*.pdf
