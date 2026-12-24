@@ -30,6 +30,7 @@ We synthesize 4,300 Countdown puzzles (\texttt{seed=42}): 1,500 \texttt{train\_s
 \centering
 \small
 \caption{Evaluation summary ($n=300$ per split; sampled $n=8$, $T=0.8$). Brackets show exact Wilson 95\% CIs.}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 Model & ID Greedy & ID p@8 & ID Tok (W) & OOD Greedy & OOD p@8 & OOD Tok (W) \\
@@ -42,7 +43,8 @@ Model & ID Greedy & ID p@8 & ID Tok (W) & OOD Greedy & OOD p@8 & OOD Tok (W) \\
 \texttt{M4\_s} Dr.\ GRPO & 51.0\% [45.4, 56.6] & 72.0\% & \textbf{95.5} & 6.7\% [4.4, 10.1] & 19.7\% & \textbf{129.1} \\
 \texttt{M5\_s} Spurious & 40.3\% [34.9, 46.0] & 72.7\% & 94.4 & 5.0\% [3.1, 8.1] & 18.0\% & 122.7 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{figure}[h]
@@ -72,6 +74,7 @@ Model & ID Greedy & ID p@8 & ID Tok (W) & OOD Greedy & OOD p@8 & OOD Tok (W) \\
 \section{Discussion and Limitations}
 Two-sided Fisher's exact tests confirm significant ID greedy gains for \texttt{M3\_stable} vs.\ \texttt{M1} ($p=0.0041$), \texttt{M3\_stable} vs.\ \texttt{M5\_stable} ($p=0.0041$), and \texttt{M4\_stable} vs.\ \texttt{M1} ($p=0.0110$), whereas \texttt{M5\_stable} matches \texttt{M1} exactly ($p=1.000$). The +2.67 pp OOD greedy edge of \texttt{M3\_stable} over \texttt{M1} is not significant at $n=300$ ($p=0.216$). Limitations include single seed (\texttt{seed=42}), single model family (\texttt{Qwen2.5-1.5B}), single synthetic task, conservative unpaired tests, and near-zero clipping in stable runs.
 
+\clearpage
 \bibliographystyle{plainnat}
 \bibliography{references}
 
