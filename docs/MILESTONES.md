@@ -18,4 +18,4 @@
 - [x] **Phase 10 — Statistical Analysis & Figures** (`7155636`, `3ccd8ec`: Wilson 95% CIs, Fisher's exact tests, CSV/JSON summaries, 4 publication-grade PNG/PDF charts)
 - [ ] **Phase 11 — Optional Quantization Slice (`FP16 → Q8 → Q4`)** *(Skipped by choice — documented in `LIMITATIONS.md`)*
 - [x] **Phase 12 — Documentation & Reproducible Release** (`LIMITATIONS.md`, `MODEL_CARD.md`, per-model `results/metrics/`, embedded README figures)
-- [x] **Phase 13 — Research Paper & Submission Guide** (`RESEARCH_PAPER.md`, `paper.tex`, `references.bib`, `SUBMISSION_GUIDE.md`)
+- [x] **Phase 13 — Research Paper** (`RESEARCH_PAPER.md`, `paper.tex`, `paper.pdf`, `references.bib`)

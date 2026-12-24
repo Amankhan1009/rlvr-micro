@@ -21,7 +21,6 @@ All research, design, verification, and results documentation for **`rlvr-micro`
 - [LIMITATIONS.md](LIMITATIONS.md) — Honest methodological, statistical, and compute limitations.
 - [MODEL_CARD.md](MODEL_CARD.md) — Model card for `m3_sft_grpo_stable` and `m4_sft_dr_grpo_stable` LoRA adapters.
 - [RESEARCH_PAPER.md](RESEARCH_PAPER.md) — Complete paper draft with verified metrics, statistics, and tables.
-- [paper.tex](paper.tex) & [references.bib](references.bib) — arXiv-ready LaTeX manuscript and verified BibTeX citations.
-- [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md) — Honest, step-by-step arXiv & workshop submission roadmap.
+- [paper.tex](paper.tex), [paper.pdf](paper.pdf) & [references.bib](references.bib) — Compiled arXiv-ready LaTeX manuscript and verified BibTeX citations.
 
 Related: [../results/README.md](../results/README.md) · [../README.md](../README.md)

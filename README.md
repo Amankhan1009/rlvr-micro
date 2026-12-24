@@ -50,4 +50,4 @@ python -m src.data.audit_dataset
   - **`M3_stable` (Vanilla GRPO, `lr=5e-6`):** **`52.3%` ID greedy** (`p = 0.0041` vs `M1`), **`7.0%` OOD greedy** (`p = 0.216 ns`), ID **`pass@1 → pass@8` crossover**.
   - **`M4_stable` (Dr. GRPO, `lr=5e-6`):** `51.0%` ID (`p = 0.0110` vs `M1`) / `6.7%` OOD — shorter wrong answers & **`−22.8%` OOD rule violations** (`940` vs `1,217`).
   - **`M5_stable` (Spurious coin-flip control):** `40.3%` ID greedy (`p = 1.000 ns` vs `M1`), `2.9%` OOD sampled (`< M1`) — proves real verifier drove ID RLVR gains.
-- **Paper & Artifacts:** See [`docs/RESEARCH_PAPER.md`](docs/RESEARCH_PAPER.md), [`docs/paper.tex`](docs/paper.tex), [`docs/SUBMISSION_GUIDE.md`](docs/SUBMISSION_GUIDE.md), [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md), [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md), and [`results/README.md`](results/README.md).
+- **Paper & Artifacts:** See [`docs/RESEARCH_PAPER.md`](docs/RESEARCH_PAPER.md), [`docs/paper.tex`](docs/paper.tex), [`docs/paper.pdf`](docs/paper.pdf), [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md), [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md), and [`results/README.md`](results/README.md).
