@@ -2,6 +2,7 @@
 
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612204.svg)](https://doi.org/10.5281/zenodo.25612204)
 [![Preprint PDF DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612651.svg)](https://doi.org/10.5281/zenodo.25612651)
+[![Hugging Face Models](https://img.shields.io/badge/Hugging%20Face-LoRA%20Adapters-yellow?logo=huggingface)](https://huggingface.co/zoro1005/rlvr-micro-qwen2.5-1.5b)
 
 **Empirical study of Reinforcement Learning with Verifiable Rewards (GRPO) on small open language models (`Qwen2.5-1.5B`) under a fixed, modest LoRA compute budget.**
 
@@ -53,4 +54,4 @@ python -m src.data.audit_dataset
   - **`M3_stable` (Vanilla GRPO, `lr=5e-6`):** **`52.3%` ID greedy** (`p = 0.0041` vs `M1`), **`7.0%` OOD greedy** (`p = 0.216 ns`), ID **`pass@1 → pass@8` crossover**.
   - **`M4_stable` (Dr. GRPO, `lr=5e-6`):** `51.0%` ID (`p = 0.0110` vs `M1`) / `6.7%` OOD — shorter wrong answers & **`−22.8%` OOD rule violations** (`940` vs `1,217`).
   - **`M5_stable` (Spurious coin-flip control):** `40.3%` ID greedy (`p = 1.000 ns` vs `M1`), `2.9%` OOD sampled (`< M1`) — proves real verifier drove ID RLVR gains.
-- **Paper & Artifacts:** See [`docs/RESEARCH_PAPER.md`](docs/RESEARCH_PAPER.md), [`docs/paper.tex`](docs/paper.tex), [`docs/paper.pdf`](docs/paper.pdf), [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md), [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md), and [`results/README.md`](results/README.md).
+- **Paper, Weights & Artifacts:** See [`docs/RESEARCH_PAPER.md`](docs/RESEARCH_PAPER.md), [`docs/paper.tex`](docs/paper.tex), [`docs/paper.pdf`](docs/paper.pdf), [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md), [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md), [`results/README.md`](results/README.md), and LoRA weights on [Hugging Face Hub (`zoro1005/rlvr-micro-qwen2.5-1.5b`)](https://huggingface.co/zoro1005/rlvr-micro-qwen2.5-1.5b).

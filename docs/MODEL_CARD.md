@@ -2,12 +2,14 @@
 
 ## Model Details
 - **Base Model:** [`Qwen/Qwen2.5-1.5B`](https://huggingface.co/Qwen/Qwen2.5-1.5B)
+- **Published Adapters (Hugging Face Hub):** [`zoro1005/rlvr-micro-qwen2.5-1.5b`](https://huggingface.co/zoro1005/rlvr-micro-qwen2.5-1.5b) (`m1_sft/`, `m3_sft_grpo_stable/`, `m4_sft_dr_grpo_stable/`)
+- **Loading Note:** `m3_sft_grpo_stable` and `m4_sft_dr_grpo_stable` were trained on top of merged `m1_sft`; always merge `m1_sft` into `Qwen/Qwen2.5-1.5B` first before attaching either RL adapter.
 - **Method:** LoRA (`r = 16`, `lora_alpha = 32`, `lora_dropout = 0.05`, all 7 attention/MLP projections; `18,464,768` trainable params = `1.1820%` of base)
 - **Best Accuracy Checkpoint:** `m3_sft_grpo_stable` (merged `m1_sft` + vanilla GRPO, `lr=5e-6`, `kl_beta=0.05`, `250` steps, `G=6`, `ppo_epochs=2`)
 - **Best Efficiency / Rule-Compliance Checkpoint:** `m4_sft_dr_grpo_stable` (merged `m1_sft` + Dr. GRPO, identical hyperparameters)
 - **Seed:** `42`
 - **Precision:** `torch.float16` (Tesla T4 native)
-- **License / Policy:** Inherits base model license from `Qwen/Qwen2.5-1.5B`; research code open-source.
+- **License / Policy:** `apache-2.0` (matches `Qwen/Qwen2.5-1.5B`); research code open-source.
 
 ## Intended Use
 - **Primary use:** Reproducible ML post-training research on small-model RLVR (GRPO vs. Dr. GRPO vs. LoRA-SFT, `pass@k` boundaries, and reward hacking).
