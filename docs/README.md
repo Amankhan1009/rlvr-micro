@@ -20,6 +20,7 @@ All research, design, verification, and results documentation for **`rlvr-micro`
 ## Final Release & Paper (Phases 12–13)
 - [LIMITATIONS.md](LIMITATIONS.md) — Honest methodological, statistical, and compute limitations.
 - [FUTURE_WORK.md](FUTURE_WORK.md) — Roadmap toward `rlvr-micro` v2 (multi-seed, `Llama-3.2-1B`, peer-reviewed workshop submission).
+- [PROJECT_GUIDE.md](PROJECT_GUIDE.md) — Plain-English & interview explanation guide (pitches, pipeline, glossary, Q&A).
 - [MODEL_CARD.md](MODEL_CARD.md) — Model card for `m3_sft_grpo_stable` and `m4_sft_dr_grpo_stable` LoRA adapters.
 - [RESEARCH_PAPER.md](RESEARCH_PAPER.md) — Complete paper draft with verified metrics, statistics, and tables.
 - [paper.tex](paper.tex), [paper.pdf](paper.pdf) & [references.bib](references.bib) — Compiled arXiv-ready LaTeX manuscript and verified BibTeX citations.
